@@ -28,3 +28,52 @@ jobs:
             --server-name wildfire-ca-aashish \
             --query "[].name" \
             --output table
+
+      - name: Allow this runner through the firewall
+        id: firewall
+        shell: bash
+        run: |
+          runner_ip=$(curl -4 --fail --silent --show-error \
+            --max-time 20 https://api.ipify.org)
+
+          python3 -c \
+            'import ipaddress, sys; ipaddress.IPv4Address(sys.argv[1])' \
+            "$runner_ip"
+
+          rule_name="github-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "rule_name=$rule_name" >> "$GITHUB_OUTPUT"
+
+          az postgres flexible-server firewall-rule create \
+            --resource-group rg-wildfire-ca \
+            --server-name wildfire-ca-aashish \
+            --name "$rule_name" \
+            --start-ip-address "$runner_ip" \
+            --end-ip-address "$runner_ip" \
+            --output none
+
+      - name: Wait for database network access
+        shell: bash
+        env:
+          PGHOST: ${{ secrets.PGHOST }}
+        run: |
+          for attempt in {1..30}; do
+            if timeout 5 bash -c 'echo > /dev/tcp/"$PGHOST"/5432'; then
+              echo "PostgreSQL port is reachable."
+              exit 0
+            fi
+            sleep 10
+          done
+
+          echo "Timed out waiting for PostgreSQL network access."
+          exit 1
+
+      - name: Remove temporary firewall rule
+        if: ${{ always() && steps.firewall.outputs.rule_name != '' }}
+        env:
+          RULE_NAME: ${{ steps.firewall.outputs.rule_name }}
+        run: |
+          az postgres flexible-server firewall-rule delete \
+            --resource-group rg-wildfire-ca \
+            --server-name wildfire-ca-aashish \
+            --name "$RULE_NAME" \
+            --yes
