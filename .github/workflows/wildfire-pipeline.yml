@@ -8,12 +8,27 @@ permissions:
   id-token: write
 
 jobs:
-  verify-azure:
+  run-pipeline:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v9
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          uv venv
+          uv pip install -r requirements.txt
+
       - name: Sign in to Azure
         uses: azure/login@v3
         with:
@@ -66,6 +81,17 @@ jobs:
 
           echo "Timed out waiting for PostgreSQL network access."
           exit 1
+
+      - name: Run wildfire pipeline
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+          PGHOST: ${{ secrets.PGHOST }}
+          PGPORT: ${{ secrets.PGPORT }}
+          PGDATABASE: ${{ secrets.PGDATABASE }}
+          PGUSER: ${{ secrets.PGUSER }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          PGSSLMODE: require
+        run: .venv/bin/python scripts/run_pipeline.py
 
       - name: Remove temporary firewall rule
         if: ${{ always() && steps.firewall.outputs.rule_name != '' }}
