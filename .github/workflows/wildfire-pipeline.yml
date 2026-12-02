@@ -25,6 +25,6 @@ jobs:
         run: |
           az postgres flexible-server firewall-rule list \
             --resource-group rg-wildfire-ca \
-            --name wildfire-ca-aashish \
+            --server-name wildfire-ca-aashish \
             --query "[].name" \
             --output table
