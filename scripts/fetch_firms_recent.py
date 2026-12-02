@@ -7,7 +7,7 @@ import io
 from datetime import timezone, datetime
 
 SOURCE = "VIIRS_NOAA21_NRT"
-AREA = "-9.6,36.8,-6.1,42.2"
+AREA = "-10.0,29.0,37.0,46.5"
 
 
 def fetch_firms_data(start_date: str, day_range: int) -> Path:
@@ -29,8 +29,10 @@ def fetch_firms_data(start_date: str, day_range: int) -> Path:
         "%Y%m%dT%H%M%S%fZ"
     )
 
+    area_label = AREA.replace(",", "_")
+
     output_file = output_dir / (
-        f"{SOURCE}_{start_date}_{day_range}days_"
+        f"{SOURCE}_{area_label}_{start_date}_{day_range}days_"
         f"fetched_{extraction_time}.csv"
     )
 
