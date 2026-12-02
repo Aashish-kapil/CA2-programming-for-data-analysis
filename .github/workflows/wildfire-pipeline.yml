@@ -2,11 +2,17 @@ name: Wildfire pipeline
 
 on:
   workflow_dispatch:
+  schedule:
+  - cron: "17 6 * * *"
 
 permissions:
   contents: read
   id-token: write
 
+concurrency:
+  group: wildfire-pipeline
+  cancel-in-progress: false
+  
 jobs:
   run-pipeline:
     if: github.ref == 'refs/heads/main'
