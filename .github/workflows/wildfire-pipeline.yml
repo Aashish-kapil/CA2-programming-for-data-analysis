@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   schedule:
   - cron: "17 6 * * *"
+  - cron: "47 10 * * *"
 
 permissions:
   contents: read
@@ -12,7 +13,7 @@ permissions:
 concurrency:
   group: wildfire-pipeline
   cancel-in-progress: false
-  
+
 jobs:
   run-pipeline:
     if: github.ref == 'refs/heads/main'
