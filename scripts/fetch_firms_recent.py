@@ -7,7 +7,8 @@ import io
 from datetime import timezone, datetime
 
 SOURCE = "VIIRS_NOAA21_NRT"
-AREA = "-10.0,29.0,37.0,46.5"
+# FIRMS bounds are west, south, east, north.
+AREA = "-10.0,29.0,46.0,53.0"
 
 
 def fetch_firms_data(start_date: str, day_range: int) -> Path:
