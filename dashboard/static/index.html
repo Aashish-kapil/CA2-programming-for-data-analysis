@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Wildfire Intelligence</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="source">NASA FIRMS · VIIRS</p>
+      <h1>Wildfire Intelligence</h1>
+      <p>Explore satellite fire detections, calculated features, and ingestion runs.</p>
+    </header>
+    <section aria-label="Wildfire data">
+      <nav aria-label="Data tables">
+        <button data-table="detections" aria-pressed="false">Fire detections</button>
+        <button data-table="features" aria-pressed="true">Detection features</button>
+        <button data-table="runs" aria-pressed="false">Pipeline runs</button>
+      </nav>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 id="table-title">Detection features</h2>
+            <p id="description"></p>
+          </div>
+          <button id="refresh">Refresh</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-title">
+          <table aria-labelledby="table-title">
+            <thead id="head"></thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+        <footer>
+          <button id="previous" disabled>Previous</button>
+          <span id="page"></span>
+          <button id="next" disabled>Next</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
