@@ -49,3 +49,5 @@ SELECT
     d.consecutive_detection_days
 FROM observation_features AS o
 JOIN daily_features AS d USING (cell_lat, cell_lon, detection_day);
+
+-- This code was generated with the help of AI.

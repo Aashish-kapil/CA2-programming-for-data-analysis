@@ -13,6 +13,7 @@ def main() -> None:
 
     load_dotenv()
 
+# psycopg documentation was used for writing the connection code and syntax and was checked and verified with the help of AI.
     with psycopg.connect(connect_timeout=10) as conn:
         with conn.cursor() as cursor:
             cursor.execute(
@@ -52,6 +53,7 @@ def main() -> None:
         error_type = type(error).__name__
 
         try:
+            # psycopg documentation was used for writing the connection code and syntax and was checked and verified with the help of AI.
             with psycopg.connect(connect_timeout=10) as conn:
                 with conn.cursor() as cursor:
                     cursor.execute(
@@ -72,6 +74,7 @@ def main() -> None:
             f"Pipeline run {run_id} failed ({error_type})."
         ) from None
 
+# psycopg documentation was used for writing the connection code and syntax and was checked and verified with the help of AI.
     with psycopg.connect(connect_timeout=10) as conn:
         with conn.cursor() as cursor:
             cursor.execute(

@@ -1,5 +1,6 @@
 -- Run once as the database owner. Set the password separately with
 -- the psql command: \password wildfire_dashboard_reader
+-- Used for dashboard only, created with the help of AI.
 BEGIN;
 CREATE ROLE wildfire_dashboard_reader LOGIN;
 GRANT CONNECT ON DATABASE wildfire_intelligence TO wildfire_dashboard_reader;

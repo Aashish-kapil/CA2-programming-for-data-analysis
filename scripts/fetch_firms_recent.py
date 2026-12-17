@@ -82,3 +82,5 @@ if __name__ == "__main__":
         day_range=3,
     )
     print("Saved to:", saved_path)
+
+# used ai suggestion for time date formatting in line 29 and for right type of error in except, earlier was using systemExit and ValueError which was not correct.

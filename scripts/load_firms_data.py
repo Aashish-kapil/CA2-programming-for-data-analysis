@@ -34,6 +34,7 @@ def load_firms_data(csv_path: Path) -> dict[str, int]:
     inserted_count = 0
     skipped_count = 0
 
+# psycopg documentation was used for writing the connection code and syntax and was checked and verified with the help of AI.
     with psycopg.connect(connect_timeout=10) as conn:
         with conn.cursor() as cursor:
             for _, observation in df.iterrows():
