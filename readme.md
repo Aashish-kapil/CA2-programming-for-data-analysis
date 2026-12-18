@@ -36,3 +36,5 @@ A cell can contain several fires, and a gap in detections can reflect a gap in s
 ## Deployment
 
 Azure PostgreSQL stores the production data. The SQL files under `sql/` define the two tables, the feature view, and the dashboard reader role. GitHub Actions uses repository secrets for Azure authentication, the FIRMS key, and the ingestion database connection. Render uses the `DASHBOARD_DATABASE_URL` environment variable for its read-only database connection. [Render Blueprint](render.yaml) · [Deployment guide](dashboard/DEPLOY.md)
+
+GPT chat link - https://chatgpt.com/s/cx_6b2534472db0819182444aef774aba75s
